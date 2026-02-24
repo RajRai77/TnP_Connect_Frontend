@@ -1,0 +1,110 @@
+<div class="register-container">
+  <div class="register-card">
+    <div class="text-center">
+      <h2>Create Account</h2>
+      <p class="subtitle">Join the TnP Connect platform</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      
+      <div class="form-row">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" formControlName="name" placeholder="e.g. John Doe"
+                 [class.input-error]="registerForm.get('name')?.invalid && registerForm.get('name')?.touched">
+          @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+            <span class="error-text">Full name is required</span>
+          }
+        </div>
+        
+        <div class="input-group">
+          <label>TnP Roll No</label>
+          <input type="text" formControlName="tnprollNo" placeholder="e.g. TNP123"
+                 [class.input-error]="registerForm.get('tnprollNo')?.invalid && registerForm.get('tnprollNo')?.touched">
+          @if (registerForm.get('tnprollNo')?.invalid && registerForm.get('tnprollNo')?.touched) {
+            <span class="error-text">Roll number is required</span>
+          }
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" formControlName="email" placeholder="student@college.edu"
+               [class.input-error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+        @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+          @if (registerForm.get('email')?.hasError('required')) {
+            <span class="error-text">Email is required</span>
+          } @else if (registerForm.get('email')?.hasError('email')) {
+            <span class="error-text">Please provide a valid Email</span>
+          }
+        }
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" formControlName="passwordHash" placeholder="Create a strong password"
+               [class.input-error]="registerForm.get('passwordHash')?.invalid && registerForm.get('passwordHash')?.touched">
+        @if (registerForm.get('passwordHash')?.invalid && registerForm.get('passwordHash')?.touched) {
+          @if (registerForm.get('passwordHash')?.hasError('required')) {
+            <span class="error-text">Password is required</span>
+          } @else if (registerForm.get('passwordHash')?.hasError('minlength')) {
+            <span class="error-text">Password must be at least 6 characters</span>
+          }
+        }
+      </div>
+
+      <div class="form-row-3">
+        <div class="input-group">
+          <label>Branch</label>
+          <select formControlName="branch">
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="ECE">ECE</option>
+            <option value="MECH">MECH</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label>Year</label>
+          <select formControlName="year">
+            <option [value]="1">1st Year</option>
+            <option [value]="2">2nd Year</option>
+            <option [value]="3">3rd Year</option>
+            <option [value]="4">4th Year</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label>CGPA</label>
+          <input type="number" step="0.1" formControlName="cgpa" placeholder="e.g. 8.5"
+                 [class.input-error]="registerForm.get('cgpa')?.invalid && registerForm.get('cgpa')?.touched">
+          @if (registerForm.get('cgpa')?.invalid && registerForm.get('cgpa')?.touched) {
+            <span class="error-text">Valid CGPA is required</span>
+          }
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Top Skills (Comma separated)</label>
+        <input type="text" formControlName="skills" placeholder="Java, Spring Boot, Angular"
+               [class.input-error]="registerForm.get('skills')?.invalid && registerForm.get('skills')?.touched">
+        @if (registerForm.get('skills')?.invalid && registerForm.get('skills')?.touched) {
+          <span class="error-text">Please provide at least one skill</span>
+        }
+      </div>
+
+      <button type="submit" [disabled]="registerForm.invalid || isLoading()">
+        @if (isLoading()) {
+          Creating Account...
+        } @else {
+          Register Account
+        }
+      </button>
+    </form>
+
+    <p class="footer-text">
+      Already have an account? 
+      <a routerLink="/login">Log in here</a>
+    </p>
+  </div>
+</div>
